@@ -2,8 +2,79 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #f5f7fb;
+        background-image:
+            radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 52%),
+            radial-gradient(at 92% 6%, rgba(56, 189, 248, 0.09) 0px, transparent 48%),
+            radial-gradient(at 50% 100%, rgba(199, 210, 254, 0.08) 0px, transparent 50%);
+        background-attachment: fixed;
+        @apply text-slate-900 antialiased;
+    }
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: card-enter 350ms var(--ease-apple) both;
+    animation-delay: var(--enter-delay, 0ms);
+    transition:
+        transform 260ms var(--ease-apple),
+        box-shadow 260ms var(--ease-apple),
+        border-color 220ms var(--ease-apple);
+}
+
+.product-card-img {
+    transition: transform 380ms var(--ease-apple);
+}
+
+.btn-apple {
+    transition:
+        transform 160ms var(--ease-apple),
+        background-color 180ms var(--ease-apple),
+        border-color 180ms var(--ease-apple),
+        box-shadow 180ms var(--ease-apple),
+        color 180ms var(--ease-apple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .product-card,
+    .product-card-img,
+    .btn-apple {
+        animation: none !important;
+        transition: none !important;
+    }
 }
