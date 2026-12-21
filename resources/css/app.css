@@ -5,8 +5,23 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif,
+    --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-alabaster: #F7F5F2;
+    --color-alabaster-warm: #F0EBE2;
+    --color-linen: #F3EFE8;
+    --color-linen-deep: #E9E2D7;
+    --color-border-warm: #E6E0D6;
+    --color-obsidian: #18181B;
+    --color-obsidian-hover: #27272A;
+    --color-ivory: #FAF8F5;
+    --color-gold: #D4B886;
+    --color-gold-accent: #A88952;
+    --color-gold-text: #7C6032;
+    --color-burgundy: #7F1D2D;
+    --color-burgundy-hover: #681624;
 }
 
 :root {
@@ -23,14 +38,24 @@
     }
 
     body {
-        background-color: #f5f7fb;
+        background-color: #F7F5F2;
         background-image:
-            radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 52%),
-            radial-gradient(at 92% 6%, rgba(56, 189, 248, 0.09) 0px, transparent 48%),
-            radial-gradient(at 50% 100%, rgba(199, 210, 254, 0.08) 0px, transparent 50%);
+            radial-gradient(at 8% 0%, #F0EBE2 0px, transparent 52%),
+            radial-gradient(at 92% 4%, rgba(212, 184, 134, 0.14) 0px, transparent 48%),
+            radial-gradient(at 50% 100%, rgba(240, 235, 226, 0.7) 0px, transparent 52%);
         background-attachment: fixed;
-        @apply text-slate-900 antialiased;
+        color: #18181B;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
+}
+
+.guest-aside-surface {
+    background-color: #18181B;
+    background-image:
+        radial-gradient(at 85% 12%, rgba(212, 184, 134, 0.14) 0px, transparent 55%),
+        radial-gradient(at 15% 88%, rgba(212, 184, 134, 0.08) 0px, transparent 52%);
 }
 
 @keyframes card-enter {

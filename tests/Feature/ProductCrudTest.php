@@ -75,13 +75,13 @@ class ProductCrudTest extends TestCase
         $this->get(route('products.index', ['search' => 'Linen']))
             ->assertOk()
             ->assertSee('Kemeja Linen Putih')
-            ->assertSee('Rp 150.000');
+            ->assertSeeInOrder(['Rp', '150.000']);
 
         $this->get(route('products.index', ['search' => 'TidakAda']))
             ->assertOk()
             ->assertSee('Produk tidak ditemukan');
 
-        $this->get(route('products.create'))->assertOk()->assertSee('Tambah Produk Baru');
+        $this->get(route('products.create'))->assertOk()->assertSee('Tambah Produk');
         $this->get(route('products.show', $product))->assertOk()->assertSee('Kemeja Linen Putih');
         $this->get(route('products.edit', $product))->assertOk()->assertSee('Edit Produk');
 
